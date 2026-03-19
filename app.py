@@ -3,7 +3,7 @@ from authlib.integrations.flask_client import OAuth
 import json, os
 
 app = Flask(__name__)
-app.secret_key = "InFoTaCt@2026#ZeroTrust$IAM"
+app.secret_key = ""
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['SESSION_COOKIE_SECURE'] = False
 app.config['SESSION_COOKIE_HTTPONLY'] = True
@@ -12,7 +12,7 @@ oauth = OAuth(app)
 keycloak = oauth.register(
     name="keycloak",
     client_id="infotact-client",
-    client_secret="9EhLRYkoVA5XYBv2D734zuaF7pAAFLEg",
+    client_secret="",
     server_metadata_url="http://localhost:8080/realms/infotact/.well-known/openid-configuration",
     client_kwargs={"scope": "openid email profile"},
     authorize_params={"kc_idp_hint": ""}
